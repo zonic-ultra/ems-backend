@@ -29,10 +29,26 @@ public class CustomExceptionHandler{
 
         return error;
     }
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    @ExceptionHandler(JobNotFoundException.class)
+    public Map<String, String> jobNotFound(JobNotFoundException exception){
+        Map<String, String> error = new HashMap<>();
+        error.put("error", exception.getMessage());
+
+        return error;
+    }
 
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     @ExceptionHandler(EmployeeAlreadyExistsException.class)
     public Map<String, String> userAlreadyExists(EmployeeAlreadyExistsException exception){
+        Map<String, String> error = new HashMap<>();
+        error.put("error", exception.getMessage());
+
+        return error;
+    }
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    @ExceptionHandler(JobAlreadyExistsException.class)
+    public Map<String, String> jobAlreadyExists(JobAlreadyExistsException exception){
         Map<String, String> error = new HashMap<>();
         error.put("error", exception.getMessage());
 
